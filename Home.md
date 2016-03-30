@@ -7,7 +7,7 @@ Welcome to the weipan wiki!
 -------------------
 
 ## 1、授权
-<p>需要使用微盘的 OAuth2 认证
+>需要使用微盘的 OAuth2 认证
 
 - **URL**: https://auth.sina.com.cn/oauth2/authorize?
 - **Method**: GET
