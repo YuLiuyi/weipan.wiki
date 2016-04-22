@@ -99,4 +99,112 @@
  ####获取失败
 >请查阅 [错误代码说明](http://vdisk.weibo.com/developers/index.php?module=api&action=errorcode)
 
+----------------------------------------------
+##4、得到文件信息
+- **URL**: https://api.weipan.cn/2/metadata/sandbox/?
+- **Method**: GET
+- **Arguments**:
+ * `access_token`     `必需`；
 
+
+ ####获取成功
+``` json
+{
+    "size": "0 bytes",
+    "rev":"4cf7db01",
+    "thumb_exists":false,
+    "bytes": "0",
+    "modified": "Wed, 26 Dec 2012 11:49:39 +0000",
+    "path": "/test",
+    "is_dir": true,
+    "root": "basic",
+    "icon": "folder",
+    "revision": "115626001",
+    "is_deleted": false
+    "contents":[
+    {
+        "size":"0 bytes",
+        "rev":"75a56be9",
+        "thumb_exists":false,
+        "bytes":"0",
+        "modified":"Fri, 22 Apr 2016 02:23:41 +0000",
+        "path":"\/test",
+        "is_dir":true,
+        "root":"sandbox",
+        "icon":"folder",
+        "revision":"614763222",
+        "is_deleted":false},
+    {
+        "size":"14.6 KB",
+        "rev":"4807689671",
+        "thumb_exists":false,
+        "bytes":"14954",
+        "modified":"Thu, 17 Mar 2016 06:06:48 +0000",
+        "path":"\/error.mp3",
+        "is_dir":false,
+        "root":"sandbox",
+        "icon":"page_white_sound",
+        "mime_type":"audio\/mp3",
+        "revision":"3595881248",
+        "md5":"73221f0c98963f0abebbe713a4b08b81",
+        "sha1":"f0b1caf63543675e508d6090a00b3a4da6d362f8",
+        "is_deleted":false},
+    {   ......}
+   ]
+}
+.
+```
+ 解析json数据，获得所需要的元素。
+
+ ####获取失败
+>请查阅 [错误代码说明](http://vdisk.weibo.com/developers/index.php?module=api&action=errorcode)
+
+----------------------------------------------
+##5、上传文件
+- **URL**: http://upload-vdisk.sina.com.cn/2/files_put/sandbox//path?
+- **Method**: PUT
+- **Arguments**:
+ * `access_token`     `必需`；
+ * `path` `必需`
+ * `file` `multipart/form-data 方式的表单提交`
+
+
+ ####上传成功
+``` json
+{
+    "size":"576.71 KB",
+    "rev":"5046103601",
+    "thumb_exists":false,
+    "bytes":"590554",
+    "modified":"Fri, 22 Apr 2016 05:43:39 +0000",
+    "path":"\/009.epub",
+    "is_dir":false,
+    "root":"sandbox",
+    "icon":"page_white",
+    "mime_type":"application\/epub+zip",
+    "revision":"3732662434",
+    "md5":"87e8d4b8b956fc2e49f1f56097f24790",
+    "sha1":"7082446ce06c269d053cf1e0ff741bc0887ba5fc",
+    "is_deleted":false
+}
+.
+```
+ 解析json数据，获得所需要的元素。
+
+ ####上传失败
+>请查阅 [错误代码说明](http://vdisk.weibo.com/developers/index.php?module=api&action=errorcode)
+
+----------------------------------------------
+##6、下载文件
+- **URL**: https://api.weipan.cn/2/files/sandbox//capsule.log?
+- **Method**: PUT
+- **Arguments**:
+ * `access_token`     `必需`；
+ * `path` 目标路径
+
+说明：如果返回代码为301或者302,需要获取返回数据中的“location”进行重定向。
+
+
+
+ ####下载失败
+>请查阅 [错误代码说明](http://vdisk.weibo.com/developers/index.php?module=api&action=errorcode)
